@@ -1,0 +1,626 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aroroy National High School - Enrollment 2026-2027</title>
+    <style>
+        :root {
+            --primary-blue: #1a4d8c;
+            --primary-gold: #f4c20d;
+            --secondary-green: #2e7d32;
+            --bg-color: #f4f7f6;
+            --text-dark: #333;
+            --white: #ffffff;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-dark);
+            line-height: 1.6;
+        }
+
+        /* Header Wrapper (No longer sticky to prevent covering content) */
+        .header-wrapper {
+            box-shadow: 0 4px 15px rgba(0,0,0,0.15);
+        }
+
+        /* Top Logo Bar */
+        .top-bar {
+            background: var(--white);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 20px 20px 10px 20px;
+            text-align: center;
+            border-bottom: 4px solid var(--primary-gold);
+        }
+
+        .school-logo {
+            width: 90px;
+            height: 90px;
+            object-fit: contain;
+            margin-bottom: 10px;
+            border-radius: 50%;
+            border: 3px solid var(--primary-blue);
+            background: var(--white);
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+        }
+
+        .top-bar h1 {
+            color: var(--primary-blue);
+            font-size: 1.8rem;
+            margin: 0;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .top-bar p {
+            color: var(--secondary-green);
+            font-size: 0.9rem;
+            font-weight: bold;
+            margin-top: 5px;
+        }
+
+        /* Banner / Hero Section with Gate Picture */
+        .hero-banner {
+            position: relative;
+            min-height: 200px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            background-image: linear-gradient(rgba(26, 77, 140, 0.85), rgba(13, 43, 74, 0.9)), url('https://z-cdn-media.chatglm.cn/files/9f6e9aa3-ca31-40b4-8fa5-bbe221b5efda.png?auth_key=1884724378-ee0affb2a01f4a21bc0eb91a94e1737b-0-9db68329feddc7262a48e64ec4c78170');
+            background-size: cover;
+            background-position: center;
+            color: var(--white);
+            padding: 40px 20px;
+        }
+
+        .hero-text h2 {
+            font-size: 2.2rem;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+            border: none;
+        }
+
+        .hero-text p {
+            font-size: 1.1rem;
+            color: var(--primary-gold);
+            font-weight: bold;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.5);
+        }
+
+        /* Navigation - Only this part is sticky */
+        nav {
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            background: var(--secondary-green);
+            padding: 12px;
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            flex-wrap: wrap;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.2);
+        }
+
+        nav button {
+            background: transparent;
+            border: 1px solid transparent;
+            color: var(--white);
+            padding: 10px 25px;
+            cursor: pointer;
+            font-size: 1rem;
+            font-weight: bold;
+            border-radius: 25px;
+            transition: all 0.3s ease;
+        }
+
+        nav button:hover {
+            background: var(--primary-gold);
+            color: var(--primary-blue);
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 40px auto;
+            padding: 0 20px;
+        }
+
+        /* Sections */
+        .section-card {
+            background: var(--white);
+            padding: 40px;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            margin-bottom: 30px;
+            display: none;
+        }
+
+        .section-card.active {
+            display: block;
+            animation: fadeIn 0.5s ease-in-out;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .section-title {
+            color: var(--primary-blue);
+            border-bottom: 3px solid var(--primary-gold);
+            padding-bottom: 10px;
+            margin-bottom: 25px;
+            font-size: 1.8rem;
+        }
+
+        /* Form Styles */
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: bold;
+            color: var(--primary-blue);
+        }
+
+        .form-group input, 
+        .form-group select, 
+        .form-group textarea {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ccc;
+            border-radius: 8px;
+            font-size: 1rem;
+            transition: border 0.3s;
+        }
+
+        .form-group input:focus, 
+        .form-group select:focus, 
+        .form-group textarea:focus {
+            border-color: var(--primary-blue);
+            outline: none;
+            box-shadow: 0 0 0 3px rgba(26, 77, 140, 0.1);
+        }
+
+        .form-row {
+            display: flex;
+            gap: 20px;
+        }
+
+        .form-row .form-group {
+            flex: 1;
+        }
+
+        .btn-submit {
+            background: var(--secondary-green);
+            color: var(--white);
+            padding: 15px 30px;
+            border: none;
+            border-radius: 8px;
+            font-size: 1.1rem;
+            cursor: pointer;
+            width: 100%;
+            font-weight: bold;
+            transition: background 0.3s;
+        }
+
+        .btn-submit:hover {
+            background: #1b5e20;
+        }
+
+        /* Login Form */
+        .login-box {
+            max-width: 400px;
+            margin: 50px auto;
+            padding: 40px;
+            background: var(--white);
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+            text-align: center;
+        }
+
+        .login-box input {
+            margin-bottom: 15px;
+            text-align: center;
+        }
+
+        /* Admin Table */
+        .table-responsive {
+            overflow-x: auto;
+            -webkit-overflow-scrolling: touch;
+        }
+
+        .data-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+            min-width: 600px;
+        }
+
+        .data-table th, .data-table td {
+            border: 1px solid #ddd;
+            padding: 12px;
+            text-align: left;
+        }
+
+        .data-table th {
+            background: var(--primary-blue);
+            color: var(--white);
+        }
+
+        .data-table tr:nth-child(even) {
+            background: #f9f9f9;
+        }
+
+        .delete-btn {
+            background: #c62828;
+            color: white;
+            border: none;
+            padding: 5px 10px;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        .message {
+            padding: 15px;
+            margin: 20px 0;
+            border-radius: 8px;
+            text-align: center;
+            font-weight: bold;
+        }
+
+        .success { background: #e8f5e9; color: #2e7d32; border: 1px solid #c8e6c9; }
+        .error { background: #ffebee; color: #c62828; border: 1px solid #ffcdd2; }
+
+        .requirements-list li {
+            margin-bottom: 10px;
+            margin-left: 20px;
+        }
+        
+        /* MOBILE & TABLET RESPONSIVENESS */
+        @media (max-width: 768px) {
+            .top-bar h1 { font-size: 1.3rem; }
+            .top-bar p { font-size: 0.8rem; }
+            .school-logo { width: 75px; height: 75px; }
+            
+            .hero-banner { min-height: 150px; padding: 20px; }
+            .hero-text h2 { font-size: 1.6rem; }
+            .hero-text p { font-size: 1rem; }
+            
+            nav { padding: 10px; gap: 5px; }
+            nav button { padding: 8px 15px; font-size: 0.9rem; }
+            
+            .container { padding: 0 15px; margin: 20px auto; }
+            .section-card { padding: 20px; }
+            .section-title { font-size: 1.4rem; }
+            
+            /* Stack form elements vertically on phones */
+            .form-row { flex-direction: column; gap: 0; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header Wrapper -->
+    <div class="header-wrapper">
+        
+        <!-- Top Logo & Name Bar -->
+        <div class="top-bar">
+            <img src="https://z-cdn-media.chatglm.cn/files/b246c440-e89e-42aa-a5ed-5573855655f3.png?auth_key=1884724378-e843f7d42731497793808cda6306c717-0-8309410eb20c3536d16cd65d95b7b6a9" alt="Aroroy National High School Logo" class="school-logo">
+            <h1>Aroroy National High School</h1>
+            <p>Aroroy, Masbate • Established 1948</p>
+        </div>
+
+        <!-- Hero Banner with Gate Background -->
+        <div class="hero-banner">
+            <div class="hero-text">
+                <h2>Enrollment 2026-2027</h2>
+                <p>Welcome to the Online Enrollment Portal</p>
+            </div>
+        </div>
+
+        <!-- Sticky Navigation -->
+        <nav>
+            <button onclick="showSection('enroll')">Online Enrollment</button>
+            <button onclick="showSection('requirements')">Requirements</button>
+            <button onclick="showSection('admin')">Admin Dashboard</button>
+        </nav>
+        
+    </div>
+
+    <div class="container">
+
+        <!-- Enrollment Form Section -->
+        <section id="enroll" class="section-card active">
+            <h2 class="section-title">Student Enrollment Form (SY 2026-2027)</h2>
+            <div id="enrollmentMessage"></div>
+            
+            <form id="enrollmentForm">
+                <h3 style="color: var(--secondary-green); margin-bottom: 15px;">Student Personal Information</h3>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>LRN (Learner Reference Number) *</label>
+                        <input type="text" id="lrn" required placeholder="Enter 12-digit LRN">
+                    </div>
+                    <div class="form-group">
+                        <label>Grade Level to Enroll *</label>
+                        <select id="gradeLevel" required>
+                            <option value="">Select Grade...</option>
+                            <option value="Grade 7">Grade 7</option>
+                            <option value="Grade 8">Grade 8</option>
+                            <option value="Grade 9">Grade 9</option>
+                            <option value="Grade 10">Grade 10</option>
+                            <option value="Grade 11">Grade 11 (Senior High)</option>
+                            <option value="Grade 12">Grade 12 (Senior High)</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label>Complete Name (Last, First, Middle) *</label>
+                    <input type="text" id="studentName" required placeholder="e.g., Dela Cruz, Juan, Santos">
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Date of Birth *</label>
+                        <input type="date" id="dob" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Sex *</label>
+                        <select id="sex" required>
+                            <option value="">Select...</option>
+                            <option value="Male">Male</option>
+                            <option value="Female">Female</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label>Home Address (Purok/Barangay/Municipality) *</label>
+                    <input type="text" id="address" required placeholder="e.g., Purok 3, Brgy. San Roque, Aroroy, Masbate">
+                </div>
+
+                <h3 style="color: var(--secondary-green); margin: 20px 0 15px;">Parent/Guardian Information</h3>
+                <div class="form-group">
+                    <label>Father's Name</label>
+                    <input type="text" id="fatherName" placeholder="Last, First, Middle">
+                </div>
+                <div class="form-group">
+                    <label>Mother's Maiden Name</label>
+                    <input type="text" id="motherName" placeholder="Last, First, Middle">
+                </div>
+                <div class="form-group">
+                    <label>Parent/Guardian Contact Number *</label>
+                    <input type="tel" id="contactNumber" required placeholder="09XX XXX XXXX">
+                </div>
+
+                <h3 style="color: var(--secondary-green); margin: 20px 0 15px;">Health & Additional Info (DepEd Requirement)</h3>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Indigenous People (IP) Group?</label>
+                        <select id="ipGroup">
+                            <option value="No">No</option>
+                            <option value="Yes">Yes</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>4Ps Beneficiary?</label>
+                        <select id="4ps">
+                            <option value="No">No</option>
+                            <option value="Yes">Yes</option>
+                        </select>
+                    </div>
+                </div>
+                
+                <div class="form-group">
+                    <label>Health Concerns / Allergies (Write None if none)</label>
+                    <textarea id="healthConcerns" rows="2" placeholder="e.g., Asthma, Peanut allergy, None"></textarea>
+                </div>
+
+                <button type="submit" class="btn-submit">Submit Enrollment Application</button>
+            </form>
+        </section>
+
+        <!-- Requirements Section -->
+        <section id="requirements" class="section-card">
+            <h2 class="section-title">Enrollment Requirements (SY 2026-2027)</h2>
+            <p style="margin-bottom: 15px;">To ensure a smooth enrollment process at Aroroy National High School, please prepare the following documents. (Additional requirements for transferees and Senior High School are listed below).</p>
+            
+            <h3 style="color: var(--primary-blue); margin-bottom: 10px;">For ALL Students (Old & New):</h3>
+            <ul class="requirements-list">
+                <li><strong>Completed Online Enrollment Form</strong> (Filled out in this portal).</li>
+                <li><strong>Photocopy of Birth Certificate</strong> (PSA Issued).</li>
+                <li><strong>Report Card (Form 138)</strong> from the previous school year.</li>
+                <li><strong>1x1 ID Pictures</strong> (2 pieces, white background).</li>
+                <li><strong>Good Moral Certificate</strong> (For returning students/transferees).</li>
+            </ul>
+
+            <h3 style="color: var(--primary-blue); margin-top: 20px; margin-bottom: 10px;">For Transferees (In addition to the above):</h3>
+            <ul class="requirements-list">
+                <li><strong>Transfer Credentials / Honorable Dismissal</strong> from the previous school.</li>
+                <li><strong>Permanent Record (Form 137)</strong> (To be requested by ANHS from the previous school).</li>
+                <li><strong>Report Card (Form 138)</strong> reflecting the latest grade completed.</li>
+            </ul>
+
+            <h3 style="color: var(--primary-blue); margin-top: 20px; margin-bottom: 10px;">For Senior High School (Grade 11 & 12):</h3>
+            <ul class="requirements-list">
+                <li><strong>Grade 10 Report Card</strong> (Form 138).</li>
+                <li><strong>Grade 10 Permanent Record</strong> (Form 137).</li>
+                <li><strong>Certificate of Completion</strong> for Grade 10.</li>
+                <li><strong>NCAE Result</strong> (National Career Assessment Examination) - if applicable.</li>
+            </ul>
+        </section>
+
+        <!-- Admin Dashboard Section -->
+        <section id="admin" class="section-card">
+            <h2 class="section-title">Admin Dashboard</h2>
+            <p style="margin-bottom: 20px;">This area is restricted. Only authorized personnel can view enrollment data.</p>
+            
+            <div id="loginArea">
+                <div class="login-box">
+                    <h3 style="color: var(--primary-blue); margin-bottom: 20px;">Administrator Login</h3>
+                    <div id="loginMessage"></div>
+                    <input type="text" id="username" placeholder="Username" class="form-control" style="width: 100%; padding: 10px; margin-bottom: 10px; border: 1px solid #ccc; border-radius: 5px;"><br>
+                    <input type="password" id="password" placeholder="Password" class="form-control" style="width: 100%; padding: 10px; margin-bottom: 15px; border: 1px solid #ccc; border-radius: 5px;"><br>
+                    <button onclick="login()" style="width: 100%; background: var(--primary-blue); color: white; padding: 10px; border: none; border-radius: 5px; cursor: pointer; font-weight: bold;">Login</button>
+                </div>
+            </div>
+
+            <div id="dashboardArea" style="display: none;">
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+                    <h3>Enrollment Records</h3>
+                    <button onclick="logout()" style="background: #c62828; color: white; border: none; padding: 8px 15px; border-radius: 5px; cursor: pointer;">Logout</button>
+                </div>
+                <div id="tableContainer">
+                    <p>No records found.</p>
+                </div>
+            </div>
+        </section>
+
+    </div>
+
+    <script>
+        // --- Navigation Logic ---
+        function showSection(sectionId) {
+            document.querySelectorAll('.section-card').forEach(sec => {
+                sec.classList.remove('active');
+            });
+            document.getElementById(sectionId).classList.add('active');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // --- Simulated Database (LocalStorage) ---
+        function getDB() {
+            let db = localStorage.getItem('aroroy_enrollment_db');
+            return db ? JSON.parse(db) : [];
+        }
+
+        function saveDB(data) {
+            localStorage.setItem('aroroy_enrollment_db', JSON.stringify(data));
+        }
+
+        // --- Enrollment Form Submission ---
+        document.getElementById('enrollmentForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+
+            let newStudent = {
+                id: Date.now(),
+                lrn: document.getElementById('lrn').value,
+                grade: document.getElementById('gradeLevel').value,
+                name: document.getElementById('studentName').value,
+                dob: document.getElementById('dob').value,
+                sex: document.getElementById('sex').value,
+                address: document.getElementById('address').value,
+                father: document.getElementById('fatherName').value,
+                mother: document.getElementById('motherName').value,
+                contact: document.getElementById('contactNumber').value,
+                ip: document.getElementById('ipGroup').value,
+                fourps: document.getElementById('4ps').value,
+                health: document.getElementById('healthConcerns').value,
+                dateSubmitted: new Date().toLocaleString()
+            };
+
+            let db = getDB();
+            db.push(newStudent);
+            saveDB(db);
+
+            let msgDiv = document.getElementById('enrollmentMessage');
+            msgDiv.innerHTML = `<div class="message success">Enrollment submitted successfully! The school administration will contact you soon.</div>`;
+            
+            document.getElementById('enrollmentForm').reset();
+
+            setTimeout(() => { msgDiv.innerHTML = ''; }, 5000);
+        });
+
+        // --- Admin Login Logic ---
+        function login() {
+            let user = document.getElementById('username').value;
+            let pass = document.getElementById('password').value;
+            let msgDiv = document.getElementById('loginMessage');
+
+            if (user === 'admin' && pass === 'aroroy2026') {
+                document.getElementById('loginArea').style.display = 'none';
+                document.getElementById('dashboardArea').style.display = 'block';
+                renderTable();
+            } else {
+                msgDiv.innerHTML = `<div class="message error">Invalid username or password.</div>`;
+            }
+        }
+
+        function logout() {
+            document.getElementById('loginArea').style.display = 'block';
+            document.getElementById('dashboardArea').style.display = 'none';
+            document.getElementById('username').value = '';
+            document.getElementById('password').value = '';
+            document.getElementById('loginMessage').innerHTML = '';
+        }
+
+        // --- Render Database Table ---
+        function renderTable() {
+            let db = getDB();
+            let container = document.getElementById('tableContainer');
+
+            if (db.length === 0) {
+                container.innerHTML = '<p>No enrollment records submitted yet.</p>';
+                return;
+            }
+
+            let tableHTML = `
+                <div class="table-responsive">
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>Date</th>
+                                <th>LRN</th>
+                                <th>Name</th>
+                                <th>Grade</th>
+                                <th>Contact</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+            `;
+
+            db.forEach(student => {
+                tableHTML += `
+                    <tr>
+                        <td>${student.dateSubmitted}</td>
+                        <td>${student.lrn}</td>
+                        <td>${student.name}</td>
+                        <td>${student.grade}</td>
+                        <td>${student.contact}</td>
+                        <td><button class="delete-btn" onclick="deleteRecord(${student.id})">Delete</button></td>
+                    </tr>
+                `;
+            });
+
+            tableHTML += `</tbody></table></div>`;
+            container.innerHTML = tableHTML;
+        }
+
+        // --- Delete Record ---
+        function deleteRecord(id) {
+            if(confirm("Are you sure you want to delete this enrollment record?")) {
+                let db = getDB();
+                let updatedDb = db.filter(student => student.id !== id);
+                saveDB(updatedDb);
+                renderTable();
+            }
+        }
+    </script>
+</body>
+</html>
